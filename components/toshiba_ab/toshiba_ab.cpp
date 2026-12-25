@@ -1906,7 +1906,7 @@ void ToshibaAbClimate::sync_from_received_state() {
   }
 
   if (target_temperature != tcc_state.target_temp && tcc_state.target_temp >= 16 &&
-      tcc_state.target_temp <= 29) {
+      tcc_state.target_temp <= 55) {
     // only update target temperature if it's within the supported range
     // (16-29°C)
     //this filters out misreadings from the remote
@@ -1915,7 +1915,7 @@ void ToshibaAbClimate::sync_from_received_state() {
   }
 
   if (current_temperature != tcc_state.room_temp && tcc_state.room_temp >= 5 &&
-      tcc_state.room_temp <= 35) {
+      tcc_state.room_temp <= 60) {
     // only update current temperature if it's within normal range
     //this filters out misreadings from the remote
     current_temperature = tcc_state.room_temp;
